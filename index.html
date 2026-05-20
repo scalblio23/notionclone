@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h1>📝 Notes</h1>
+    </div>
+    <button class="new-page-btn" id="newPageBtn">+ New page</button>
+    <nav id="pageList"></nav>
+  </aside>
+
+  <main id="editor">
+    <div id="emptyState" class="empty-state">
+      <h2>Welcome 👋</h2>
+      <p>Select a page from the sidebar, or create a new one to get started.</p>
+    </div>
+
+    <div id="pageView" class="page-view hidden">
+      <div class="page-header">
+        <button class="icon-btn" id="iconBtn" title="Change icon">📄</button>
+        <input type="text" id="titleInput" placeholder="Untitled" />
+        <button class="delete-btn" id="deleteBtn" title="Delete page">🗑</button>
+      </div>
+      <div class="editor-toolbar">
+        <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button data-cmd="underline" title="Underline"><u>U</u></button>
+        <button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+        <span class="sep"></span>
+        <button data-cmd="formatBlock" data-val="h1" title="Heading 1">H1</button>
+        <button data-cmd="formatBlock" data-val="h2" title="Heading 2">H2</button>
+        <button data-cmd="formatBlock" data-val="h3" title="Heading 3">H3</button>
+        <button data-cmd="formatBlock" data-val="p" title="Paragraph">¶</button>
+        <span class="sep"></span>
+        <button data-cmd="insertUnorderedList" title="Bullet list">• List</button>
+        <button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+        <button data-cmd="formatBlock" data-val="blockquote" title="Quote">❝</button>
+        <button data-cmd="formatBlock" data-val="pre" title="Code block">{ }</button>
+        <span class="sep"></span>
+        <button id="linkBtn" title="Insert link">🔗</button>
+        <button data-cmd="removeFormat" title="Clear formatting">⨯</button>
+      </div>
+      <div id="contentEditor" class="content-editor" contenteditable="true" placeholder="Start writing..."></div>
+      <div class="page-footer">
+        <span id="savedStatus">Saved</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="iconPicker" class="icon-picker hidden">
+  <div class="icon-grid"></div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
